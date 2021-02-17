@@ -47,7 +47,7 @@ background-image:url(./images/img.jpg)
 * url-loader:包含 file-loader 的全部功能，并且能够根据配置将符合配置的文件转换成 Base64 方式引入，将小体积的图片 Base64 引入项目可以减少 http 请求，也是一个前端常用的优化方式。
 
 ***
-## url-loader处理css中图片资源
+## 一、url-loader处理css中图片资源
 ### 1、css文件中使用图片作为背景  
 文件的大小是需要进行关注的，因为module中配置的limit的大小是图片使用url-loader进行处理的前提  
 ```css
@@ -93,7 +93,7 @@ npm install --save-dev url-loader@1.1.2
 
 ***
 
-## file-load处理css中的图片资源
+## 二、file-load处理css中的图片资源
 **保证此时的图片大小是远远大于3000kb，webpack.config.js文件内容如下**
 ```markdown
 module.exports = {
@@ -145,8 +145,9 @@ npm install --save-dev file-loader@3.0.1
 │ bundle.js    
 └─images  
 　　　　720-3bf86500.jpg  
-可以看到图片已经按照 name:'images/[name]-[hash:8].[ext]' 的规则进行了打包；但是浏览器中并没有进行背景显示
-#### Firefox 无法在 /D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/images/720-3bf86500.jpg 找到该文件。仔细查看路径就不难发现少了一级/dist,正确的路径应该是D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/dist/images/720-3bf86500.jpg;问题的根本原因就是此时因为技术能力有限并没有将index.html也打包到dist文件中（实际上是要的）；目前暂时的解决办法就是使用publicPath拼接上dist
+可以看到图片已经按照 name:'images/[name]-[hash:8].[ext]' 的规则进行了打包；但是浏览器中并没有进行背景显示  
+`Firefox 无法在 /D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/images/720-3bf86500.jpg 找到该文件。仔细查看路径就不难发现少了一级/dist,正确的路径应该是D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/dist/images/720-3bf86500.jpg;问题的根本原因就是此时因为技术能力有限并没有将index.html也打包到dist文件中（实际上是要的）；目前暂时的解决办法就是使用publicPath拼接上dist`  
+在webpack.config.js文件中临时添加publicPath进行解决
 ```markdown
 module.exports = {
   entry: __dirname + "/src/main.js", 
