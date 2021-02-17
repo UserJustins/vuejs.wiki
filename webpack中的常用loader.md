@@ -142,9 +142,12 @@ npm install --save-dev file-loader@3.0.1
 ```
 ### 2、执行npm run build 
 打包后的dist文件夹的目录  
+
 │ bundle.js    
 └─images  
 　　　　720-3bf86500.jpg  
+
+
 可以看到图片已经按照 name:'images/[name]-[hash:8].[ext]' 的规则进行了打包；但是浏览器中并没有进行背景显示  
 `Firefox 无法在 /D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/images/720-3bf86500.jpg 找到该文件。仔细查看路径就不难发现少了一级/dist,正确的路径应该是D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/dist/images/720-3bf86500.jpg;问题的根本原因就是此时因为技术能力有限并没有将index.html也打包到dist文件中（实际上是要的）；目前暂时的解决办法就是使用publicPath拼接上dist`  
 在webpack.config.js文件中临时添加publicPath进行解决
