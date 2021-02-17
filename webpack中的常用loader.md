@@ -74,8 +74,13 @@ npm install --save-dev url-loader@1.1.2
           {
             loader: 'url-loader',
             options: {
-              // 大小小于30kb的图片，就使用url-loader，否则就要使用file-loader
+              // 小于limit指定大小的图片，就使用url-loader，否则就要使用file-loader
+              //如果大于或等于limit指定大小，则按照相应的文件名和路径打包图片；如果小于，则将图片转成base64格式的字符串。
               limit: 30000,
+              name:'images/[name]-[hash:8].[ext]',
+              //images:图片打包的文件夹；
+              //[name]和[ext]：设定图片按照本来的文件名和扩展名打包，不用进行额外编码
+              //[hash:8]：获取hash值的前八位作为图片名，可以避免重名。
             },
           },
         ],
@@ -85,3 +90,70 @@ npm install --save-dev url-loader@1.1.2
 ```
 ### 5、npm run build打包项目
 需要记住npm run build命令执行的时候首先是去到webpack.json找script对象的build属性所映射的指令。  
+
+***
+
+## file-load处理css中的图片资源
+**保证此时的图片大小是远远大于3000kb，webpack.config.js文件内容如下**
+```markdown
+module.exports = {
+  entry: __dirname + "/src/main.js", 
+  output: {
+      path: __dirname + "/dist",
+      filename: "bundle.js"
+  },
+  module: {
+    rules: [
+      // 处理css的loader
+      {
+        test: /\.css$/,
+        use: ["style-loader", "css-loader"],
+      },
+      // 处理将图片资源转成 data url 进行处理
+      {
+        test: /\.(png|jpg|gif)$/i,
+        use: [
+          {
+            loader: 'url-loader',
+            options: {
+              // 小于limit指定大小的图片，就使用url-loader，否则就要使用file-loader
+              //如果大于或等于limit指定大小，则按照相应的文件名和路径打包图片；如果小于，则将图片转成base64格式的字符串。
+              limit: 3000,
+              name:'images/[name]-[hash:8].[ext]',
+              //images:图片打包的文件夹；
+              //[name]和[ext]：设定图片按照本来的文件名和扩展名打包，不用进行额外编码
+              //[hash:8]：获取hash值的前八位作为图片名，可以避免重名。
+            },
+          },
+        ],
+      },
+    ],
+  },
+}
+```
+**css中的图片资源大于url-loader中limit指定的字节数，再次使用npm run build指令会报如下的错误:Cannot find module 'file-loader'**
+```java
+ERROR in ./src/img/720.jpg
+Module build failed: Error: Cannot find module 'file-loader'
+```
+### 1、安装file-loader@3.0.1
+```markdown
+npm install --save-dev file-loader@3.0.1
+```
+### 2、执行npm run build 
+打包后的dist文件夹的目录  
+│ bundle.js    
+└─images  
+　　　　720-3bf86500.jpg  
+可以看到图片已经按照 name:'images/[name]-[hash:8].[ext]' 的规则进行了打包；但是浏览器中并没有进行背景显示
+#### Firefox 无法在 /D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/images/720-3bf86500.jpg 找到该文件。仔细查看路径就不难发现少了一级/dist,正确的路径应该是D:/store/workspace_VSCode/vue/13.webpack/04.webpack常用loaders/dist/images/720-3bf86500.jpg;问题的根本原因就是此时因为技术能力有限并没有将index.html也打包到dist文件中（实际上是要的）；目前暂时的解决办法就是使用publicPath拼接上dist
+```markdown
+module.exports = {
+  entry: __dirname + "/src/main.js", 
+  output: {
+      path: __dirname + "/dist",
+      filename: "bundle.js",
+      publicPath : "dist/"
+  },
+}
+```
