@@ -1,4 +1,5 @@
-[参看博客](https://segmentfault.com/a/1190000006178770)
+[参看博客](https://segmentfault.com/a/1190000006178770)  
+[webpack的官网地址](https://webpack.js.org/)
 # webpack全局安装
 webpack是依赖于Node.js环境,vue-cli2依赖webpack3.6.0的版本；因为vue-cli2中相关的配置文件没有被隐藏更利用学习vue-cli；    
 所以第一次打算安装一个全局的3.6.0的webpack
