@@ -45,3 +45,43 @@ background-image:url(./images/img.jpg)
 怎么使用图片我们了解了，但是怎么让 Webpack 识别图片，并且能够打包输出呢？这时候就需要借助 loader 了，这里有两个 loader 可以使用：  
 * file-loader:能够根据配置项复制使用到的资源（不局限于图片）到构建之后的文件夹，并且能够更改对应的链接；
 * url-loader:包含 file-loader 的全部功能，并且能够根据配置将符合配置的文件转换成 Base64 方式引入，将小体积的图片 Base64 引入项目可以减少 http 请求，也是一个前端常用的优化方式。
+
+***
+## url-loader处理css中图片资源
+### 1、css文件中使用图片作为背景  
+文件的大小是需要进行关注的，因为module中配置的limit的大小是图片使用url-loader进行处理的前提  
+```css
+body{
+  background: url(../img/720.jpg);
+}
+```
+### 2、在js文件中导入css文件  
+本次就在main.js中直接导入
+```javaScript
+//引用css文件
+require('./css/normal.css')
+```
+### 3、安装url-loader@1.1.2(兼容webpack@3.6.0)
+```markdown
+npm install --save-dev url-loader@1.1.2
+```
+### 4、webpack.config.js中配置module
+```markdown
+  module: {
+      {
+        test: /\.(png|jpg|gif)$/i,
+        use: [
+          {
+            loader: 'url-loader',
+            options: {
+              // 大小小于30kb的图片，就使用url-loader，否则就要使用file-loader
+              limit: 30000,
+            },
+          },
+        ],
+      },
+    ],
+  },
+```
+### 5、npm run build打包项目
+需要记住npm run build命令执行的时候首先是去到webpack.json找script对象的build属性所映射的指令。  
