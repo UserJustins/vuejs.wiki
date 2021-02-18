@@ -17,15 +17,18 @@ module: {
   rules: [
     {
       test: /\.m?js$/,
+      // 转化的时候将 node_modules和bower_components 排除掉
       exclude: /(node_modules|bower_components)/,
       use: {
         loader: 'babel-loader',
         options: {
-          presets: ['@babel/preset-env']
+          //presets: ['@babel/preset-env']
+          presets: ['es2015']
         }
       }
     }
   ]
 }
 ```
+官方配置的module中的options为presets: ['@babel/preset-env']，这个就需要去找babelrc文件的相关配置了，但是目前的话这个文件是没有的，所有将presets: ['@babel/preset-env']暂时替换成 presets: ['es2015']
 **最后重新打包，查看bundle.js发现其中的内容变成了ES5的语法**
