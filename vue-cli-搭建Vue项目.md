@@ -13,10 +13,31 @@ npm install -g @vue/cli
 vue-cli的版本也是向下兼容的，所有在此基础上也是可以使用vue-cli2的，只需要在拉取相应的模板即可。
 
 # 二、vue-cli2
-**拉取2.X的模板**    [官方文档有介绍](https://cli.vuejs.org/zh/guide/creating-a-project.html#%E6%8B%89%E5%8F%96-2-x-%E6%A8%A1%E6%9D%BF-%E6%97%A7%E7%89%88%E6%9C%AC) 
+## 1、拉取2.X的模板    
+[官方文档有介绍](https://cli.vuejs.org/zh/guide/creating-a-project.html#%E6%8B%89%E5%8F%96-2-x-%E6%A8%A1%E6%9D%BF-%E6%97%A7%E7%89%88%E6%9C%AC) 
 
 上面安装的vue-cli是最新的版本，如果想在更新的版本上使用vue-cli2,直接使用vue-cli2的方式创建项目是不行了，我们还需要拉取一下vue-cli2的模板才行
 ```shell
 npm install -g @vue/cli-init
 ```
->cli2初始化项目的命令:   vue init webpack my-project    
+## 2、初始化创建vue-cli2项目
+>cli2初始化项目的命令:   vue init webpack my-project   
+
+## 3、vue-cli2项目结构部分目录说明
+
+build目录和config目录都是webpack的相关配置，先从package.json的script命令开始入手可以理解build目录下的文件作用。  
+```json
+
+  "scripts": {
+    "dev": "webpack-dev-server --inline --progress --config build/webpack.dev.conf.js",
+    "start": "npm run dev",
+    "build": "node build/build.js"
+  },
+
+```
+config目录下都是一些变量，该目录下定义的这些变量多用于build目录中的那些配置文件中。
+
+
+
+
+ 
