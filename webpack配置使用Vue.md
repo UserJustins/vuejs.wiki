@@ -1,3 +1,5 @@
+该部分代码在(04.webpack常用loaders)
+
 # 一、安装Vue.js
 **Vue的三种安装方式：**  
 1. 使用script标签直接引用  
