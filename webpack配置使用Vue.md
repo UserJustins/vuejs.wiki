@@ -23,5 +23,63 @@ module.exports ={
        }
     }
 }
-注：在js中导入vue模块时（import Vue from 'vue'）,先来此配置文件找能适配vue的alias有没有指向特定的vue版本
+注：在js中导入vue模块时（import Vue from 'vue'）,先来此配置文件找能适配vue模块名的alias有没有指向特定的vue版本，若有指定就是指定的版本
+
 ```
+
+# 二、如何编写代码
+## 1、需要将vue模块导入到js文件中，这里就导入进了main.js  
+```javaScript
+//引入vue模块
+import Vue from 'vue'
+//引入子组件对象
+import App from './vue/App.vue'
+
+new Vue({
+  // index.html中id为app的div
+  el : "#app",
+  //对App组件进行注册
+  components:{
+    App
+  },
+  // 在index.html页面 id=‘app’替换该标签<app/>
+  template : '<app></app>',
+})
+
+// 如果对这段代码突然存在疑虑，就可以参考之前基础部分编写的怎么在Vue中创建和注册子组件
+```
+## 2、子组件的创建在单独的vue文件中编写  
+创建App.vue文件，内容如下：
+
+```javaScript
+
+<template>
+  <div>
+    <h1> 执行命令：npm run build</h1>
+    <h3>webpack是3.6.0,loader自然不能是最新的版本，使用如下版本就好</h3>
+    <p>npm install css-loader@2.0.2 --save-dev</p>
+    <p>npm install style-loader@0.23.1 --save-dev</p>
+    <h1 class='message'>{{message}}</h1>
+  </div>
+</template>
+
+<script>
+  export default {
+    name: "App",
+    data(){
+      return{
+        message : "justin"
+      }
+    }
+  }
+</script>
+
+<style scoped>
+  .message{
+    color : red
+  }
+</style>
+
+```
+
+
