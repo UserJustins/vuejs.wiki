@@ -1,4 +1,4 @@
-该部分代码在(04.webpack常用loaders)
+[该部分代码在(04.webpack常用loaders)](https://github.com/UserJustins/vuejs/tree/master/13.webpack/04.webpack%E5%B8%B8%E7%94%A8loaders)
 
 # 一、安装Vue.js
 **Vue的三种安装方式：**  
