@@ -19,4 +19,4 @@ vue-cli的版本也是向下兼容的，所有在此基础上也是可以使用v
 ```shell
 npm install -g @vue/cli-init
 ```
->vue init webpack my-project    cli2初始化项目的命令
+>cli2初始化项目的命令:   vue init webpack my-project    
