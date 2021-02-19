@@ -9,3 +9,7 @@ npm安装依赖慢的问题：可以使用淘宝的镜像，使用以下命令�
 npm config set registry https://registry.npm.taobao.org
 
 ```
+
+# vue-cli初始化项目
+* vue-cli2: vue init webpack my-projectName 
+* 大于vue-cli2的版本：vue create my-projectName
