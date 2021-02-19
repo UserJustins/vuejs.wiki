@@ -25,7 +25,7 @@ npm install -g @vue/cli-init
 
 ## 3、vue-cli2项目结构部分目录说明
 
-build目录和config目录都是webpack的相关配置，先从package.json的script命令开始入手可以理解build目录下的文件作用。  
+build目录和config目录都是webpack的相关配置，先从package.json的script命令开始不难理解build目录下的文件作用。  
 ```json
 
   "scripts": {
