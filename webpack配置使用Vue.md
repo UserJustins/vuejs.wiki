@@ -1,8 +1,8 @@
 # 一、安装Vue.js
 **Vue的三种安装方式：**  
-1. 使用script标签直接引用
-2、CDN引入
-3、使用npm进行安装
+1. 使用script标签直接引用  
+2、CDN引入  
+3、使用npm进行安装  
 
 ```markdown
 // 运行时也是需要依赖的 所有就不使用--save-dev
