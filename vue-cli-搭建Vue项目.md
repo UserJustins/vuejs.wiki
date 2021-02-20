@@ -37,7 +37,19 @@ build目录和config目录都是webpack的相关配置，先从package.json的sc
 ```
 config目录下都是一些变量，该目录下定义的这些变量多用于build目录中的那些配置文件中。
 
+# 三、vue-cli3
+**vue-cli2和vue-cli3之间还是有较为明显的区别**   
+* vue-cli3是基于webpack4打造，vue-cli2还是webpack3  
+* vue-cli3是的设计原则是“零配置”，移除了根目录下的build和config等配置文件  
+* vue-cli3提供了vue ui 命令，也就是可视化配置，更加的人性化  
+* 移除了static文件夹，新增了public文件夹，并且index.html移动到了public中  
 
+ 
+
+
+
+
+ 
 
 
  
