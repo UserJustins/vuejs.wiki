@@ -37,6 +37,20 @@ build目录和config目录都是webpack的相关配置，先从package.json的sc
 ```
 config目录下都是一些变量，该目录下定义的这些变量多用于build目录中的那些配置文件中。
 
+## 4、运行服务启动项目
+
+```
+# Project initialization finished!
+# ========================
+
+To get started:
+
+  cd cli2test
+  npm run dev
+```
+
+
+
 # 三、vue-cli3
 **vue-cli2和vue-cli3之间还是有较为明显的区别**   
 * vue-cli3是基于webpack4打造，vue-cli2还是webpack3  
@@ -44,11 +58,34 @@ config目录下都是一些变量，该目录下定义的这些变量多用于bu
 * vue-cli3提供了vue ui 命令，也就是可视化配置，更加的人性化  
 * 移除了static文件夹，新增了public文件夹，并且index.html移动到了public中  
 
-## vue-cli3构建初始化项目
+## 1、vue-cli3构建初始化项目
 
 ```shell
 vue create projectName
 ```
+## 2、启动服务命令
+
+```
+ $ cd cli3test // 进到项目的根路径下
+ $ npm run serve
+```
+## 3、vue-cli3配置文件
+
+vue-cli3的设计原则就是零配置，相对于2的build和config的配置文件都被隐藏起来了，那么它们去了哪里？vue-cli3中将它放到了：  node_modules\@vue\cli-service\bin\vue-cli-service.js文件中；    
+如果我们需要额外的自定义一些配置时，就需要在根目录下创建固定名字为vue.config.js的文件
+```javaScript
+
+module.exports = {
+
+// 自定义项目额外的配置
+
+}
+
+```
+
+
+
+
 
 
 
