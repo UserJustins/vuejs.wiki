@@ -49,7 +49,8 @@ export default new VueRouter({
 })
 
 ```
-* 4、path和component是一一映射的关系，因此还需要组件（Home.vue文件）
+* 4、path和component是一一映射的关系，因此还需要组件（Home.vue文件） 
+ 
 **组件**
 ```javaScript
 <template>
@@ -129,7 +130,7 @@ new Vue({
 ```
 
 # 五、动态路由
-动态路由让我想起了rustful风格的请求路径；比如查询id为1的员工详情，restful风格的url【http://localhost:8080/webapplication/user/1】;同理vue中的动态路由想要解决的问题让我觉得和rustful风格的get请求方式很像    
+动态路由让我想起了rustful风格的请求路径；比如查询id为1的员工详情，restful风格的url`http://ip:port/application/user/1`;同理vue中的动态路由想要解决的问题让我觉得和rustful风格的get请求方式很像    
 像Vue-router中 /user/foo 和 /user/bar 都将映射到相同的路由/user。其中/foo和/bar就是路径参数；“路径参数”使用冒号 : 标记
 
 >{ path : '/user/:param', component : User},  
