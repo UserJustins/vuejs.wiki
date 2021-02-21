@@ -1,4 +1,5 @@
-[官方文档](https://router.vuejs.org/zh/guide/#html)
+[官方文档](https://router.vuejs.org/zh/guide/#html)   
+[vue-router API](https://router.vuejs.org/zh/api/) 
 
 # 一、安装vue-router
 ```shell
