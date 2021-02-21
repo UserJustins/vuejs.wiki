@@ -127,7 +127,28 @@ new Vue({
 
 ```
 
+# 五、动态路由
+动态路由让我想起了rustful风格的请求路径；比如查询id为1的员工详情，restful风格的url【http://localhost:8080/webapplication/user/1】;同理vue中的动态路由想要解决的问题让我觉得和rustful风格的get请求方式很像    
+像Vue-router中 /user/foo 和 /user/bar 都将映射到相同的路由/user。其中/foo和/bar就是路径参数；“路径参数”使用冒号 : 标记
 
+>{ path : '/user/:param', component : User},  
+
+当匹配到一个路由时，参数值会被设置到 `this.$route.params`
+
+**例子**：   
+1、路由出去
+```
+<router-link to="/user/张三"  replace  tag="button">用户详情</router-link>
+```
+2、路由参数使用【:】动态绑定
+```
+{ path : '/user/:name', component : User},
+```
+3、获取路由参数的值
+
+```
+<p>姓名:{{$route.params.name}}</p>
+```
 
 
 
