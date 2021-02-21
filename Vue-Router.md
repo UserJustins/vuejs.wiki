@@ -33,7 +33,7 @@ import Home from '../components/Home.vue'
 Vue.use(VueRouter)
 
 const routers  = [
-  { path : '/', riderict :'/home'},
+  { path : '/', redirect:'/home'},
   { path : '/home', component : Home}
 ]
 
