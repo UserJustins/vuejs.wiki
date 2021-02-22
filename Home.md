@@ -14,3 +14,15 @@ npm config set registry https://registry.npm.taobao.org
 # vue-cli初始化项目
 * vue-cli2: vue init webpack my-projectName 
 * 大于vue-cli2的版本：vue create my-projectName
+
+# Vue-Router懒加载
+
+```javaScript 
+{ path: '/about', component: () => import('../components/About.vue') },
+{ path: '/user/:name', component: () => import('../components/User.vue') }
+```
+
+
+
+
+
